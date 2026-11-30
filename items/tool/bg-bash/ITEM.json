@@ -1,0 +1,9 @@
+{
+  "id": "tool:bg-bash",
+  "scope": "all",
+  "guide": "INSTALL.md",
+  "checks": [{"as": "executable", "from_target": "node"}],
+  "generated": {
+    "config/paths.json": {"from_target": "paths", "format": "json"}
+  }
+}

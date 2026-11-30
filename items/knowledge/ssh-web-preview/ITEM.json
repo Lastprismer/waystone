@@ -1,0 +1,9 @@
+{
+  "id": "knowledge:ssh-web-preview",
+  "scope": "all",
+  "knowledge": {
+    "title": "SSH 上的 Web 预览",
+    "topic": "网络",
+    "description": "通过 SSH 预览远端机器上的个人 Web 服务，或排查远端正常但客户端打不开的情况。"
+  }
+}

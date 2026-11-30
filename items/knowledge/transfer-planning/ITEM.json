@@ -1,0 +1,9 @@
+{
+  "id": "knowledge:transfer-planning",
+  "scope": "all",
+  "knowledge": {
+    "title": "下载与传输规划",
+    "topic": "下载与传输",
+    "description": "下载模型、数据集或软件包前，核对缓存、来源、大小、目的地和授权范围。"
+  }
+}

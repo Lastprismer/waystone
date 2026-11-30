@@ -1,0 +1,68 @@
+{
+  "name": "example",
+  "root": "/home/you/.local/share/waystone",
+  "state": "/home/you/.local/state/waystone",
+  "destinations": {
+    "policy": [
+      {
+        "harness": "codex",
+        "path": "/home/you/.codex/AGENTS.md"
+      },
+      {
+        "harness": "dsh",
+        "path": "/home/you/.dsh/AGENTS.md"
+      },
+      {
+        "harness": "agy",
+        "path": "/home/you/.gemini/AGENTS.md"
+      }
+    ],
+    "skill": [
+      {
+        "harness": "codex",
+        "path": "/home/you/.codex/skills"
+      },
+      {
+        "harness": "dsh",
+        "path": "/home/you/.dsh/skills"
+      },
+      {
+        "harness": "agy",
+        "path": "/home/you/.gemini/antigravity-cli/skills"
+      }
+    ],
+    "bin": "/home/you/bin"
+  },
+  "items": {
+    "tool:bg-bash": {
+      "node": "/usr/local/bin/node",
+      "paths": {
+        "state": "/home/you/.local/state/waystone/bg-bash",
+        "desktop_queue": false
+      }
+    },
+    "skill:session-view": {
+      "node": "/usr/local/bin/node",
+      "homes": {
+        "codex": "/home/you/.codex",
+        "dsh": "/home/you/.dsh",
+        "kimi": "/home/you/.kimi-code",
+        "agy": "/home/you/.gemini",
+        "state": "/home/you/.local/state/session-view",
+        "cache": "/home/you/.cache/session-view"
+      }
+    },
+    "skill:secrets": {
+      "sops": "/usr/local/bin/sops",
+      "paths": {
+        "sops": "/usr/local/bin/sops",
+        "age_key_file": "/home/you/.config/sops/age/keys.txt",
+        "store": "/home/you/waystone-secrets"
+      }
+    },
+    "setup:agy": {
+      "agy_bin": "/home/you/software/antigravity-cli/agy",
+      "settings": "/home/you/.gemini/antigravity-cli/settings.json"
+    }
+  }
+}

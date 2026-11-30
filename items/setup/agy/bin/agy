@@ -1,0 +1,26 @@
+#!/bin/sh
+set -eu
+
+# Follow the installed bin link to locate the item and its configuration.
+script_path=$0
+hops=0
+while [ -L "$script_path" ]; do
+  hops=$((hops + 1))
+  [ "$hops" -le 40 ] || { echo 'agy: link loop' >&2; exit 1; }
+  target=$(readlink "$script_path")
+  case "$target" in
+    /*) script_path=$target ;;
+    *) script_path=$(dirname "$script_path")/$target ;;
+  esac
+done
+base=$(CDPATH= cd -P "$(dirname "$script_path")/.." && pwd)
+
+# The builder writes a single absolute executable path.
+agy_config=$base/config/agy-bin
+[ -f "$agy_config" ] || { echo 'agy: binary is not configured' >&2; exit 1; }
+real_agy=$(cat "$agy_config")
+case "$real_agy" in /*) ;; *) echo 'agy: configured binary path must be absolute' >&2; exit 1 ;; esac
+[ -x "$real_agy" ] || { echo 'agy: configured binary is not executable' >&2; exit 127; }
+
+export AGY_CLI_AUTO_COMPACT_OVERRIDE=500K
+exec "$real_agy" "$@"

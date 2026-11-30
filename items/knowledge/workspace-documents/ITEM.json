@@ -1,0 +1,9 @@
+{
+  "id": "knowledge:workspace-documents",
+  "scope": "all",
+  "knowledge": {
+    "title": "工作区研究与协作文档",
+    "topic": "工作区文档",
+    "description": "整理研究笔记、计划、总结、交接和咨询资料时查阅默认目录约定。"
+  }
+}

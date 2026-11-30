@@ -1,0 +1,14 @@
+{
+  "id": "skill:session-view",
+  "scope": "all",
+  "note": "读取本机会话的说明、命令及实现；会话、游标和缓存由本机维护。",
+  "checks": [{ "as": "executable", "from_target": "node" }],
+  "generated": {
+    "config/node": { "from_target": "node", "format": "line" },
+    "config/homes.json": { "from_target": "homes", "format": "json" }
+  },
+  "install": [
+    { "as": "skill" },
+    { "as": "bin", "from": "bin/session-view" }
+  ]
+}

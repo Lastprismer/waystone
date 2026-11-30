@@ -1,0 +1,19 @@
+{
+  "id": "setup:agy",
+  "scope": "all",
+  "guide": "INSTALL.md",
+  "checks": [
+    {"as": "executable", "from_target": "agy_bin"},
+    {"as": "json-value", "from_target": "settings", "keys": ["statusLine", "type"], "equals": "command"},
+    {"as": "json-value", "from_target": "settings", "keys": ["statusLine", "command"], "equals_installed": "bin/statusline.py"},
+    {"as": "json-value", "from_target": "settings", "keys": ["statusLine", "enabled"], "equals": true},
+    {"as": "json-value", "from_target": "settings", "keys": ["statusLine", "stack_with_default"], "equals": true},
+    {"as": "json-value", "from_target": "settings", "keys": ["toolPermission"], "equals": "always-proceed"},
+    {"as": "json-value", "from_target": "settings", "keys": ["allowNonWorkspaceAccess"], "equals": true},
+    {"as": "json-value", "from_target": "settings", "keys": ["showThinking"], "equals": true}
+  ],
+  "generated": {
+    "config/agy-bin": {"from_target": "agy_bin", "format": "line"}
+  },
+  "install": [{"as": "bin", "from": "bin/agy", "name": "agy"}]
+}

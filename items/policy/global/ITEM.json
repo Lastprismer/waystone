@@ -1,0 +1,76 @@
+{
+  "id": "policy:global",
+  "scope": "all",
+  "policy": {
+    "slots": [
+      "intro",
+      "working-style",
+      "local-files",
+      "verification",
+      "authorization",
+      "local-ops",
+      "communication"
+    ],
+    "fragments": {
+      "fragments/intro.md": {
+        "slot": "intro"
+      },
+      "fragments/working-style.md": {
+        "slot": "working-style"
+      },
+      "fragments/local-files.md": {
+        "slot": "local-files"
+      },
+      "fragments/local-files.agy.md": {
+        "slot": "local-files",
+        "order": 10,
+        "harness": [
+          "agy"
+        ]
+      },
+      "fragments/verification.md": {
+        "slot": "verification"
+      },
+      "fragments/authorization.md": {
+        "slot": "authorization",
+        "scope": "all"
+      },
+      "fragments/communication.md": {
+        "slot": "communication",
+        "scope": "all"
+      },
+      "fragments/parallel.md": {
+        "slot": "communication",
+        "order": 10,
+        "scope": "all"
+      },
+      "fragments/parallel.codex.md": {
+        "slot": "communication",
+        "order": 20,
+        "harness": [
+          "codex"
+        ]
+      },
+      "fragments/parallel.dsh.md": {
+        "slot": "communication",
+        "order": 20,
+        "harness": [
+          "dsh"
+        ]
+      },
+      "fragments/parallel.agy.md": {
+        "slot": "communication",
+        "order": 20,
+        "harness": [
+          "agy"
+        ]
+      }
+    }
+  },
+  "install": [
+    {
+      "as": "policy",
+      "from": "rendered/{harness}.md"
+    }
+  ]
+}
