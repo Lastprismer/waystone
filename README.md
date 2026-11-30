@@ -163,3 +163,10 @@ node tests/bg_bash_delivery.mjs tmp/bg-bash-runtime
 ## 许可
 
 MIT。
+
+## 非 AI：手打杂记
+- agent 调用本质上可以当做一种函数式编程
+- **上下文** 是顶层，agent 工作时不需要认知到自己被如何包装。唯 `turn/toolOutput` 和 `turn/userMessage` 两种启动方式而已；
+  - 让上下文干净，让工具返回结果易读
+- **会话日志即记忆** ：wiki 或许比多层记忆库更有用……除非你能接受你的工作被自动产出的 ai slop memory 搞得一团乱麻
+- 如果想提效，建议不要放手 goal + 无人托管：正如你拿着游戏报错，去群里找大佬求救一样——ai 可不会拒绝；即使是最强的 agent，也只能用 token + 时间来为你的“不理解”预付款。
