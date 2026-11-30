@@ -111,7 +111,7 @@ python3 script/waystone.py doctor --target mine    # 验收
 
 ## 跨 harness 协作
 
-`session-dns` 是独立的开源姐妹仓库，用于登记会话、查找队友，跨 Codex 和 DSH 派发与交接任务，以及登记和查阅 AGY 会话。可用它确定要查看的会话，再用 Waystone 分发的 `session-view` 读取本地会话记录。
+[session-dns](https://github.com/Lastprismer/session-dns) 是独立的开源姐妹仓库，用于登记会话、查找队友，跨 Codex 和 DSH 派发与交接任务，以及登记和查阅 AGY 会话。可用它确定要查看的会话，再用 Waystone 分发的 `session-view` 读取本地会话记录。
 
 ## 我自己的实践
 
